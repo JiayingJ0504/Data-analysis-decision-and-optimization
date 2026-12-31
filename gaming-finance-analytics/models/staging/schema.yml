@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: Latest version of each game transaction.
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['completed', 'pending', 'failed']
+
+      - name: amount
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        data_tests:
+          - not_null
+
+  - name: stg_refunds
+    columns:
+      - name: refund_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: transaction_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_transactions')
+                field: transaction_id
+
+  - name: stg_exchange_rates
+    columns:
+      - name: currency
+        data_tests:
+          - not_null
+
+      - name: rate_date
+        data_tests:
+          - not_null
+
+      - name: usd_rate
+        data_tests:
+          - not_null
+
+  - name: stg_settlements
+    columns:
+      - name: settlement_id
+        data_tests:
+          - unique
+          - not_null

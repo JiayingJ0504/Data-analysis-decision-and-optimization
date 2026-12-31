@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: finance_raw
+    database: "{{ target.database }}"
+    schema: finance_raw
+    description: Raw gaming finance data from simulated source systems.
+
+    tables:
+      - name: transactions
+        description: >
+          Raw in-game purchase transactions, including
+          historical versions and late-arriving records.
+
+      - name: refunds
+        description: >
+          Individual refund events, including partial refunds
+          and refunds occurring in subsequent months.
+
+      - name: exchange_rates
+        description: >
+          Daily exchange rates used to convert local currencies
+          into USD.
+
+      - name: settlements
+        description: >
+          Payment platform settlement records used for
+          financial reconciliation.
